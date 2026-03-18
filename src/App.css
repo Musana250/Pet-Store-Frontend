@@ -1,0 +1,88 @@
+.app,
+.content {
+  font-family: "Inter", sans-serif; /* default body font */
+}
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden; /* 🔥 THIS stops page scroll */
+}
+/* Firefox */
+html, body, .content {
+  scrollbar-width: none;
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Cinzel", serif;
+}
+
+.app{
+  height: 100vh; /* 🔥 force full viewport */
+  display: flex;
+  position: relative;
+}
+.content {
+  width: 100%;
+  overflow-y: auto; /* 🔥 ONLY content scrolls */
+}
+
+/* Hide scrollbar but keep scroll functionality */
+::-webkit-scrollbar {
+  width: 0px;
+  height: 0px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: transparent;
+}
+/* Default: keep print area hidden on screen */
+.hide-on-screen {
+  display: none;
+}
+
+@media print {
+  /* Hide everything by default */
+  body * {
+    visibility: hidden !important;
+  }
+
+  /* Show only the print area */
+  #print-area, #print-area * {
+    visibility: visible !important;
+  }
+
+  /* Make sure it's positioned correctly */
+  #print-area {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    background: white;
+    z-index: 9999;
+    color: #555;
+  }
+
+  /* Make sure print area is visible even if it was hidden on screen */
+  .hide-on-screen {
+    display: block !important;
+  }
+}
+/* Sidebar thin scrollbar */
+.sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 10px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
