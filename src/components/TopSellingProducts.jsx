@@ -10,7 +10,7 @@ const TopSelling = () => {
   
   useEffect(() => {
     axios
-      .get("http://localhost:8000/api/dashboard/top-products")
+      .get("https://store.petplanet.rw/api/dashboard/top-products")
       .then((res) => {
         // DataGrid requires "id"
         const mapped = res.data.map((item: any) => ({

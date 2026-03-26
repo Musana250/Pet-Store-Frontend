@@ -13,7 +13,7 @@ const CustomerDebts = () => {
 
   useEffect(() => {
 
-    Axios.get("http://localhost:8000/api/outstanding-debts")
+    Axios.get("https://store.petplanet.rw/api/outstanding-debts")
       .then((res) => {
         setData(res.data);
       })

@@ -37,8 +37,8 @@ const Services = () => {
     const fetchData = async () => {
       try {
 
-        const services = await Axios.get("http://localhost:8000/api/services");
-        const customers = await Axios.get("http://localhost:8000/api/customers");
+        const services = await Axios.get("https://store.petplanet.rw/api/services");
+        const customers = await Axios.get("https://store.petplanet.rw/api/customers");
 
         setData(services.data || []);
         setCustomers(customers.data || []);
@@ -56,7 +56,7 @@ const Services = () => {
 
   const refreshData = async () => {
 
-    const res = await Axios.get("http://localhost:8000/api/services");
+    const res = await Axios.get("https://store.petplanet.rw/api/services");
     setData(res.data || []);
 
   };
@@ -83,7 +83,7 @@ const Services = () => {
   
     try {
   
-      await Axios.post("http://localhost:8000/api/services", payload);
+      await Axios.post("https://store.petplanet.rw/api/services", payload);
   
       alert("Service added successfully");
   
@@ -105,7 +105,7 @@ const Services = () => {
   parseFloat(editService.paid_amount || 0);
   
   await Axios.put(
-  `http://localhost:8000/api/services/${editService.id}`,
+  `https://store.petplanet.rw/api/services/${editService.id}`,
   {
   ...editService,
   balance: balance > 0 ? balance : 0,
@@ -128,7 +128,7 @@ const Services = () => {
 
     if (!window.confirm("Delete this service?")) return;
 
-    await Axios.delete(`http://localhost:8000/api/services/${id}`);
+    await Axios.delete(`https://store.petplanet.rw/api/services/${id}`);
 
     refreshData();
 

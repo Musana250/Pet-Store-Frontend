@@ -27,7 +27,7 @@ const Products = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const productsRes = await Axios.get("http://localhost:8000/api/products");
+        const productsRes = await Axios.get("https://store.petplanet.rw/api/products");
 
         const productsData = productsRes.data || [];
         
@@ -48,7 +48,7 @@ const Products = () => {
   // ✅ Refresh data after add/edit
   const refreshData = async () => {
     try {
-      const res = await Axios.get("http://localhost:8000/api/products");
+      const res = await Axios.get("https://store.petplanet.rw/api/products");
       setMappedData(res.data || []);
     } catch (error) {
       console.error("Error refreshing data:", error);
@@ -63,7 +63,7 @@ const Products = () => {
     }
 
     try {
-         await Axios.post("http://localhost:8000/api/products", {
+         await Axios.post("https://store.petplanet.rw/api/products", {
       name: newProduct.name,
       expiring_date: newProduct.expiring_date,
     });
@@ -88,7 +88,7 @@ const Products = () => {
     };
     try {
       await Axios.put(
-        `http://localhost:8000/api/products/${editProduct.id}`,
+        `https://store.petplanet.rw/api/products/${editProduct.id}`,
         updatedProduct,
         { headers: { "Content-Type": "application/json" } }
       );
@@ -109,7 +109,7 @@ const handleDelete = async (id) => {
   if (!confirmDelete) return;
 
   try {
-    await Axios.delete(`https://localhost:8000/api/products/${id}`);
+    await Axios.delete(`https://store.petplanet.rw/api/products/${id}`);
     alert("Product deleted successfully!");
 
     // Remove the deleted product from state immediately

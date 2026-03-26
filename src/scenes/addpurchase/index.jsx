@@ -25,7 +25,7 @@ function AddPurchase() {
   const [dueDate, setDueDate] = useState("");
   // Load suppliers for potential future use (e.g., dropdown)
   useEffect(() => {
-    axios.get("http://localhost:8000/api/suppliers")
+    axios.get("https://store.petplanet.rw/api/suppliers")
       .then(res => setSuppliers(res.data))
       .catch(err => console.error("Error fetching suppliers:", err));
   }, []);
@@ -33,7 +33,7 @@ function AddPurchase() {
 
   // Load all products
   useEffect(() => {
-    axios.get('http://localhost:8000/api/products')
+    axios.get('https://store.petplanet.rw/api/products')
       .then(res => setProducts(res.data))
       .catch(err => console.error('Error fetching products:', err));
   }, []);
@@ -62,7 +62,7 @@ function AddPurchase() {
   formData.append("file", file);
 
   try {
-    const res = await fetch("http://localhost:8000/api/purchases/upload-excel", {
+    const res = await fetch("https://store.petplanet.rw/api/purchases/upload-excel", {
       method: "POST",
       body: formData,
     });
@@ -151,7 +151,7 @@ const handleSubmitAll = async () => {
         due_date: balance > 0 ? dueDate : null
       };
 
-      await axios.post("http://localhost:8000/api/purchases", payload);
+      await axios.post("https://store.petplanet.rw/api/purchases", payload);
     }
 
     alert("All purchases submitted successfully!");

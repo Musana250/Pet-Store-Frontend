@@ -18,7 +18,7 @@ const LoginPage = () => {
 
     const handleLogin = async () => {
       try {
-        const response = await axios.post("http://localhost:8000/api/login", form, {
+        const response = await axios.post("https://store.petplanet.rw/api/login", form, {
           headers: {
             "Content-Type": "application/json",
           },

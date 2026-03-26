@@ -41,7 +41,7 @@ const Suppliers = () => {
 
   const fetchSuppliers = async () => {
     try {
-      const res = await Axios.get("http://localhost:8000/api/suppliers");
+      const res = await Axios.get("https://store.petplanet.rw/api/suppliers");
       setData(res.data || []);
     } catch (error) {
       console.error("Error fetching suppliers", error);
@@ -53,7 +53,7 @@ const Suppliers = () => {
   // Add Supplier
   const handleAddSupplier = async () => {
     try {
-      await Axios.post("http://localhost:8000/api/suppliers", newSupplier);
+      await Axios.post("https://store.petplanet.rw/api/suppliers", newSupplier);
 
       alert("Supplier added successfully!");
 
@@ -75,7 +75,7 @@ const Suppliers = () => {
   const handleSave = async () => {
     try {
       await Axios.put(
-        `http://localhost:8000/api/suppliers/${editSupplier.id}`,
+        `https://store.petplanet.rw//api/suppliers/${editSupplier.id}`,
         editSupplier
       );
 
@@ -98,7 +98,7 @@ const Suppliers = () => {
     if (!confirmDelete) return;
 
     try {
-      await Axios.delete(`http://localhost:8000/api/suppliers/${id}`);
+      await Axios.delete(`https://store.petplanet.rw/api/suppliers/${id}`);
 
       setData((prev) => prev.filter((item) => item.id !== id));
 

@@ -15,6 +15,7 @@ function AddSaleForm() {
   const [products, setProducts] = useState([]);
   const [selectedProductId, setSelectedProductId] = useState('');
   const [selectedProduct, setSelectedProduct] = useState(null);
+  const [selectedCustomer, setSelectedCustomer] = useState(null);
   const [saleItems, setSaleItems] = useState([]);
   const [file, setFile] = useState(null);
   const [isImportModalOpen, setIsImportModalOpen] = useState(false);
@@ -26,13 +27,13 @@ function AddSaleForm() {
     const [salesDate ] = useState(new Date().toISOString().split("T")[0]);
   // Load all products
   useEffect(() => {
-    axios.get('http://localhost:8000/api/products')
+    axios.get('https://store.petplanet.rw/api/products')
       .then(res => setProducts(res.data))
       .catch(err => console.error('Error fetching products:', err));
   }, []);
   
   useEffect(() => {
-    axios.get("http://localhost:8000/api/customers")
+    axios.get('https://store.petplanet.rw/api/customers')
       .then(res => setCustomers(res.data))
       .catch(err => console.error("Error fetching customers:", err));
   }, []);
@@ -126,7 +127,7 @@ function AddSaleForm() {
     formData.append("file", file);
   
     try {
-      const res = await fetch("http://localhost:8000/api/sales/upload-excel", {
+      const res = await fetch("https://store.petplanet.rw/api/sales/upload-excel", {
         method: "POST",
         body: formData,
       });
@@ -141,38 +142,49 @@ function AddSaleForm() {
   };
   
   const handleSubmitAll = async () => {
-    if (saleItems.length === 0) {
-      return alert("No products added.");
-    }
-  
-    try {
-      for (const item of saleItems) {
-        const payload = {
-          product_id: item.product_id,     // must match backend
-          customer_id: 1,
-          quantity: item.quantity,
-          selling_price: item.selling_price,
-          total: item.total,
-          sales_date: item.sales_date,
-          paid_amount: paidAmount,
-          due_date: balance > 0 ? dueDate : null
-        };
-  
-        console.log("Submitting sale:", payload);
-  
-        await axios.post('http://localhost:8000/api/sales', payload, {
-          headers: { 'Content-Type': 'application/json' }
-        });
+  if (saleItems.length === 0) {
+    return alert("No products added.");
+  }
+
+  try {
+    for (const item of saleItems) {
+      const payload = {
+        product_id: Number(item.product_id),
+
+        // ✅ FIX: use selected OR row OR fallback to 4
+        customer_id: Number(
+          selectedCustomer?.id || item.customer_id || 4
+        ),
+
+        quantity: Number(item.quantity),
+        selling_price: Number(item.selling_price),
+        total: Number(item.total),
+        sales_date: item.sales_date,
+        paid_amount: Number(paidAmount),
+        due_date: balance > 0 ? dueDate : null
+      };
+
+      console.log("Submitting sale:", payload);
+
+      // ✅ Extra protection (debugging)
+      if (!payload.customer_id) {
+        alert("Customer is missing!");
+        return;
       }
-  
-      alert("All sales submitted successfully!");
-      setSaleItems([]); // clear the table
-  
-    } catch (err) {
-      console.error("Sales submission error:", err.response?.data || err);
-      alert("Failed to submit one or more Sales.");
+
+      await axios.post('https://store.petplanet.rw/api/sales', payload, {
+        headers: { 'Content-Type': 'application/json' }
+      });
     }
-  };
+
+    alert("All sales submitted successfully!");
+    setSaleItems([]);
+
+  } catch (err) {
+    console.error("Sales submission error:", err.response?.data || err);
+    alert("Failed to submit one or more Sales.");
+  }
+};
   const handleCustomerChange = (id, value) => {
     setSaleItems(prev =>
       prev.map(item =>
@@ -221,7 +233,7 @@ function AddSaleForm() {
         <select
           value={params.row.customer_id || ""}
           onChange={(e) =>
-            handleCustomerChange(params.row.id, e.target.value)
+            handleCustomerChange(params.row.id, Number(e.target.value))
           }
           style={{ width: "120px" }}
         >

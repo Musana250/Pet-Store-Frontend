@@ -15,8 +15,8 @@ const Sales = () => {
       try {
         // Fetch both sales and products simultaneously
         const [salesRes, productsRes] = await Promise.all([
-          Axios.get("http://localhost:8000/api/sales"),
-          Axios.get("http://localhost:8000/api/products"),
+          Axios.get("https://store.petplanet.rw/api/sales"),
+          Axios.get("https://store.petplanet.rw/api/products"),
         ]);
 
         const salesData = salesRes.data || [];

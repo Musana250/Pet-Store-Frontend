@@ -49,7 +49,7 @@ const ActivityLogs = () => {
 
   useEffect(() => {
     axios
-      .get("http://localhost:8000/api/activity-logs")
+      .get("https://store.petplanet.rw/api/activity-logs")
       .then((res) => setLogs(res.data));
   }, []);
 

@@ -29,7 +29,7 @@ const Expenses = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const res = await Axios.get("http://localhost:8000/api/expenses");
+        const res = await Axios.get("https://store.petplanet.rw/api/expenses");
         setMappedData(res.data || []);
       } catch (error) {
         console.error("Error fetching expenses", error);
@@ -42,7 +42,7 @@ const Expenses = () => {
   }, []);
 
   const refreshData = async () => {
-    const res = await Axios.get("http://localhost:8000/api/expenses");
+    const res = await Axios.get("https://store.petplanet.rw/api/expenses");
     setMappedData(res.data || []);
   };
 
@@ -56,7 +56,7 @@ const Expenses = () => {
 
     try {
 
-      await Axios.post("http://localhost:8000/api/expenses", newExpense);
+      await Axios.post("https://store.petplanet.rw/api/expenses", newExpense);
 
       alert("Expense added successfully!");
 
@@ -83,7 +83,7 @@ const Expenses = () => {
     try {
 
       await Axios.put(
-        `http://localhost:8000/api/expenses/${editExpense.id}`,
+        `https://store.petplanet.rw/expenses/${editExpense.id}`,
         editExpense
       );
 
@@ -107,7 +107,7 @@ const Expenses = () => {
 
     try {
 
-      await Axios.delete(`http://localhost:8000/api/expenses/${id}`);
+      await Axios.delete(`https://store.petplanet.rw/api/expenses/${id}`);
 
       alert("Expense deleted successfully!");
 

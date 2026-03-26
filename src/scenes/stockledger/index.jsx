@@ -15,8 +15,8 @@ const Stockledger = () => {
       try {
         // Fetch both stockLedger and products simultaneously
         const [stockLedgerRes, productsRes] = await Promise.all([
-          Axios.get("http://localhost:8000/api/stock-ledgers"),
-          Axios.get("http://localhost:8000/api/products"),
+          Axios.get("https://store.petplanet.rw/api/stock-ledgers"),
+          Axios.get("https://store.petplanet.rw/api/products"),
         ]);
 
         const stockLedgerData = stockLedgerRes.data || [];
